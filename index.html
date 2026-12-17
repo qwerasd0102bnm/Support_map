@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карта опор — помощь после освобождения | Кемерово</title>
+<meta name="description" content="Адреса и телефоны организаций Кемерово для людей, вышедших из мест лишения свободы: документы, деньги, работа, жильё, юридическая и медицинская помощь.">
+<style>
+  :root{
+    --bg:#f5f2ec; --card:#ffffff; --ink:#22262b; --muted:#5c6570;
+    --accent:#1f6f5c; --accent-light:#e3f0ec; --accent2:#b34700;
+    --radius:14px; --shadow:0 2px 10px rgba(30,40,50,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PT Sans","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--accent);color:#fff;padding:28px 16px 22px;text-align:center}
+  header h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px);letter-spacing:.5px}
+  header p{margin:0;opacity:.9;font-size:15px}
+  main{max-width:900px;margin:0 auto;padding:20px 14px 60px}
+  section{margin-top:34px}
+  h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 4px;color:var(--accent)}
+  h2 .num{background:var(--accent);color:#fff;border-radius:50%;width:32px;height:32px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+  .lead{color:var(--muted);margin:2px 0 14px;font-size:15px}
+  /* поиск */
+  #search{width:100%;padding:12px 16px;border:2px solid var(--accent);border-radius:999px;
+    font-size:16px;background:#fff;outline:none;margin-top:18px}
+  #search:focus{box-shadow:0 0 0 3px var(--accent-light)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;
+    padding:7px 15px;font-size:14px;cursor:pointer;font-family:inherit}
+  .chip:hover,.chip.active{background:var(--accent);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:16px 18px;border-left:5px solid var(--accent)}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .card .addr{color:var(--muted);font-size:14px;margin:0 0 8px}
+  .card .phones{margin:0 0 8px;font-weight:bold;font-size:15px}
+  .card .phones a{color:var(--ink);text-decoration:none}
+  .card .phones a:hover{color:var(--accent)}
+  .card .desc{font-size:14px;margin:0;color:#3a4148}
+  .card .tag{display:inline-block;background:var(--accent-light);color:var(--accent);
+    font-size:12px;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+  /* чек-лист */
+  ol.check{list-style:none;counter-reset:c;padding:0;margin:14px 0 0}
+  ol.check li{counter-increment:c;background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:13px 16px 13px 58px;margin-bottom:9px;position:relative;
+    font-size:15.5px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  ol.check li::before{content:counter(c);position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border-radius:9px;background:var(--accent-light);color:var(--accent);
+    border:2px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px}
+  ol.check li:hover{background:#fbfaf7}
+  ol.check li.done{opacity:.55}
+  ol.check li.done > span{ text-decoration:line-through }
+  ol.check li.done::before{content:"\2713";background:var(--accent);color:#fff;border-color:var(--accent)}
+  /* экстренные */
+  .sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .sos a{display:block;background:#c0392b;color:#fff;text-align:center;border-radius:var(--radius);
+    padding:18px 10px;text-decoration:none;box-shadow:var(--shadow)}
+  .sos a:hover{background:#a93226}
+  .sos .n{font-size:34px;font-weight:bold;display:block}
+  .sos .t{font-size:13px;opacity:.95}
+  /* пустой результат */
+  #empty{background:#fff7e6;border:1px solid #eed9a8;border-radius:var(--radius);
+    padding:16px 18px;font-size:15px;margin-top:16px;text-align:center}
+  #empty button{margin-top:8px;background:var(--accent);color:#fff;border:none;border-radius:999px;
+    padding:8px 20px;font-size:14px;cursor:pointer;font-family:inherit}
+  footer{background:var(--ink);color:#cfd6dd;text-align:center;padding:22px 14px;font-size:13.5px}
+  footer b{color:#fff}
+  .warn{background:#fff7e6;border:1px solid #eed9a8;border-radius:var(--radius);
+    padding:12px 16px;font-size:14.5px;margin-top:10px}
+  .hidden{display:none}
+  @media print{header{-webkit-print-color-adjust:exact} #search,.chips,#empty{display:none} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>КАРТА ОПОР</h1>
+  <p>Кемерово &middot; помощь после освобождения</p>
+</header>
+
+<main>
+
+  <input type="search" id="search" placeholder="Поиск: работа, паспорт, жильё, юрист…" aria-label="Поиск по карте">
+  <div class="chips">
+    <button class="chip" data-q="">Всё</button>
+    <button class="chip" data-q="документы">Документы</button>
+    <button class="chip" data-q="деньги">Деньги</button>
+    <button class="chip" data-q="работа">Работа</button>
+    <button class="chip" data-q="юрист">Юрист</button>
+    <button class="chip" data-q="жильё">Жильё</button>
+    <button class="chip" data-q="медицина">Медицина</button>
+  </div>
+  <div id="empty" class="hidden">
+    По этому запросу ничего не нашлось. Попробуйте другое слово — например, «паспорт» или «работа».
+    <br><button id="reset">Сбросить поиск</button>
+  </div>
+
+  <section id="check" data-keywords="чеклист первые шаги что делать куда идти план явка">
+    <h2><span class="num">1</span> Первые шаги — чек-лист</h2>
+    <p class="lead">Нажмите на пункт — он отметится как выполненный. Отметки сохранятся, даже если закрыть страницу.</p>
+    <ol class="check">
+      <li><span>Явка в УИИ</span></li>
+      <li><span>Восстановить паспорт и СНИЛС</span></li>
+      <li><span>Получить регистрацию</span></li>
+      <li><span>Встать на учёт в центр занятости</span></li>
+      <li><span>Подать документы на выплаты</span></li>
+      <li><span>Пройти флюорографию</span></li>
+    </ol>
+  </section>
+
+  <section id="docs" data-keywords="документы паспорт снилс инн справки регистрация прописка мфц учёт уии миграция">
+    <h2><span class="num">2</span> Документы</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Учёт</span>
+        <h3>УИИ — ГУФСИН <small>(филиал по Центральному и Ленинскому р-нам)</small></h3>
+        <p class="addr">пр. Октябрьский, 73 &middot; 1 этаж</p>
+        <p class="phones"><a href="tel:+73842511231">8 (3842) 51-12-31</a></p>
+        <p class="desc">Постановка на учёт после освобождения, отметки о явке. Явка — в течение 3 рабочих дней с момента освобождения.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Паспорт, СНИЛС</span>
+        <h3>МФЦ «Мои документы»</h3>
+        <p class="addr">ул. Кирова, 41А &middot; 1 этаж</p>
+        <p class="phones"><a href="tel:+73842756534">8 (3842) 75-65-34</a></p>
+        <p class="desc">Паспорт, СНИЛС, ИНН, справки. Можно заранее записаться по телефону.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Регистрация</span>
+        <h3>Отдел по вопросам миграции <small>(Центральный р-н)</small></h3>
+        <p class="addr">ул. Шестакова, 34 &middot; 1 этаж, левое крыло</p>
+        <p class="phones"><a href="tel:+73842555123">8 (3842) 555-123</a><br><a href="tel:+73842362820">8 (3842) 36-28-20</a></p>
+        <p class="desc">Регистрация по месту пребывания/жительства. Без регистрации не оформить выплаты и работу.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="money" data-keywords="деньги льготы выплаты пособия соцзащита соцработник адресная помощь патронаж">
+    <h2><span class="num">3</span> Деньги и льготы</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Выплаты</span>
+        <h3>Соцзащита — Центральный отдел выплат и льгот</h3>
+        <p class="addr">ул. Кирова, 40 &middot; 1 этаж</p>
+        <p class="phones"><a href="tel:+73842606599">8 (3842) 60-65-99</a></p>
+        <p class="desc">Пособия, выплаты, льготы. Прийти с паспортом и документами о доходах.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Соцработник</span>
+        <h3>Центр организации соцобслуживания <small>(услуги на дому)</small></h3>
+        <p class="addr">ул. Кирова, 40</p>
+        <p class="desc">Заявление на соцобслуживание на дому, помощь соцработника.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Поддержка</span>
+        <h3>КЦСОН Центрального района</h3>
+        <p class="addr">пр. Ленина, 30</p>
+        <p class="phones"><a href="tel:+73842362048">8 (3842) 36-20-48</a></p>
+        <p class="desc">Консультации по соцподдержке, адресная помощь, социальный патронаж.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" data-keywords="работа занятость вакансии безработный курсы обучение профессия трудоустройство биржа">
+    <h2><span class="num">4</span> Работа</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Занятость</span>
+        <h3>Центр занятости населения (ТЦЗН)</h3>
+        <p class="addr">пр. Ленина, 109Б &middot; 4–6 этаж</p>
+        <p class="phones"><a href="tel:+79582859191">8 (958) 285-91-91</a></p>
+        <p class="desc">Постановка на учёт безработных, поиск вакансий, бесплатные курсы обучения.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="law" data-keywords="юрист юридическая помощь консультация закон суды долги права бесплатный адвокат">
+    <h2><span class="num">5</span> Юридическая помощь </h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Юрист</span>
+        <h3>Госюрбюро Кузбасса</h3>
+        <p class="addr">пр. Ленина, 141Г &middot; каб. 6 <small>(новый адрес с 01.10.2026)</small></p>
+        <p class="phones"><a href="tel:+73842558251">8 (3842) 55-82-51</a> / <a href="tel:+73842558252">55-82-52</a></p>
+        <p class="desc">Бесплатные консультации, помощь с документами, судами, долгами, правами. Работает в связке с ФСИН для освободившихся.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="home" data-keywords="жилье ночлег проживание общежитие дом кров размещение спать переночевать пробация">
+    <h2><span class="num">6</span> Жильё и ночлег</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Проживание</span>
+        <h3>Кемеровский центр социальной адаптации населения</h3>
+        <p class="addr">ул. Предзаводская, 6</p>
+        <p class="phones"><a href="tel:+73842570026">8 (3842) 57-00-26</a></p>
+        <p class="desc">Временное проживание, питание, помощь освободившимся и людям в трудной ситуации.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Пробация</span>
+        <h3>АНО «Основа» — центр постпенитенциарной пробации</h3>
+        <p class="addr">ул. Павленко, 10</p>
+        <p class="phones"><a href="tel:+79521704477">8 (952) 170-44-77</a></p>
+        <p class="desc">Временное размещение, восстановление документов, помощь в поиске работы. Наличие мест уточнять по телефону.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="med" data-keywords="медицина врач флюорография тубдиспансер туберкулез здоровье полис больница">
+    <h2><span class="num">7</span> Медицина</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Флюорография</span>
+        <h3>Тубдиспансер</h3>
+        <p class="addr">ул. Коммунистическая, 118А</p>
+        <p class="phones"><a href="tel:+73842754014">8 (3842) 75-40-14</a></p>
+        <p class="desc">Флюорография нужна для трудоустройства и оформления документов. Приходите с паспортом, результат — в тот же день.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sos" data-keywords="экстренные телефоны полиция скорая спасение 112 102 103 угроза">
+    <h2><span class="num">8</span> Экстренные телефоны</h2>
+    <div class="sos">
+      <a href="tel:112"><span class="n">112</span><span class="t">Единая служба спасения<br>с любого телефона, бесплатно</span></a>
+      <a href="tel:102"><span class="n">102</span><span class="t">Полиция<br>заявление о преступлении, угрозы</span></a>
+      <a href="tel:103"><span class="n">103</span><span class="t">Скорая помощь<br>медицинская помощь</span></a>
+    </div>
+  </section>
+
+  <div class="warn">
+    <b>Перед визитом позвоните</b> — режимы работы служб меняются.
+  </div>
+
+</main>
+
+<footer>
+  <b>Проект «Карта опор»</b> &middot; Кемерово &middot; 2026
+</footer>
+
+<script>
+  const q = document.getElementById('search');
+  const emptyBox = document.getElementById('empty');
+  const resetBtn = document.getElementById('reset');
+  const chips = document.querySelectorAll('.chip');
+  const sections = Array.from(document.querySelectorAll('main section'));
+
+  const norm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+
+  function apply() {
+    const s = norm(q.value);
+    let total = 0;
+
+    sections.forEach(sec => {
+      const h2 = sec.querySelector('h2');
+      const secText = norm((sec.dataset.keywords || '') + ' ' + (h2 ? h2.textContent : ''));
+
+      const items = Array.from(sec.querySelectorAll('.card, ol.check li'));
+      let visible = 0;
+
+      if (!s) {
+        items.forEach(el => el.classList.remove('hidden'));
+        visible = items.length;
+      } else if (secText.includes(s)) {
+        items.forEach(el => el.classList.remove('hidden'));
+        visible = items.length;
+      } else {
+        items.forEach(el => {
+          const hit = norm(el.textContent).includes(s);
+          el.classList.toggle('hidden', !hit);
+          if (hit) visible++;
+        });
+      }
+
+      if (sec.id === 'sos') {
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.toggle('hidden', visible === 0);
+      }
+      total += visible;
+    });
+
+    emptyBox.classList.toggle('hidden', total > 0);
+  }
+
+  // чек-лист: клик отмечает пункт, отметки сохраняются в памяти браузера
+  const STORE = 'karta-opor-checklist';
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(STORE) || '[]'); } catch (e) { saved = []; }
+
+  document.querySelectorAll('ol.check li').forEach((li, i) => {
+    li.addEventListener('click', () => {
+      li.classList.toggle('done');
+      saved[i] = li.classList.contains('done');
+      try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+    });
+    if (saved[i]) li.classList.add('done');
+  });
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      q.value = chip.dataset.q;
+      chips.forEach(c => c.classList.toggle('active', c === chip));
+      apply();
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    q.value = '';
+    chips.forEach(c => c.classList.remove('active'));
+    chips[0].classList.add('active');
+    apply();
+  });
+
+  q.addEventListener('input', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    apply();
+  });
+</script>
+
+</body>
+</html>
