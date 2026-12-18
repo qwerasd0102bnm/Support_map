@@ -34,6 +34,9 @@
   .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
     padding:16px 18px;border-left:5px solid var(--accent)}
   .card h3{margin:0 0 4px;font-size:17px}
+  .card .name-link{color:inherit;text-decoration:none;border-bottom:1.5px dotted var(--accent)}
+  .card .name-link:hover{color:var(--accent);border-bottom:1.5px solid var(--accent)}
+  .card .name-link small{border-bottom:none;color:var(--muted)}
   .card .addr{color:var(--muted);font-size:14px;margin:0 0 8px}
   .card .phones{margin:0 0 8px;font-weight:bold;font-size:15px}
   .card .phones a{color:var(--ink);text-decoration:none}
@@ -116,21 +119,21 @@
     <div class="grid">
       <div class="card">
         <span class="tag">Учёт</span>
-        <h3>УИИ — ГУФСИН <small>(филиал по Центральному и Ленинскому р-нам)</small></h3>
+        <h3><a class="name-link" href="https://42.fsin.gov.ru/" target="_blank" rel="noopener">УИИ — ГУФСИН <small>(филиал по Центральному и Ленинскому р-нам)</small></a></h3>
         <p class="addr">пр. Октябрьский, 73 &middot; 1 этаж</p>
         <p class="phones"><a href="tel:+73842511231">8 (3842) 51-12-31</a></p>
         <p class="desc">Постановка на учёт после освобождения, отметки о явке. Явка — в течение 3 рабочих дней с момента освобождения.</p>
       </div>
       <div class="card">
         <span class="tag">Паспорт, СНИЛС</span>
-        <h3>МФЦ «Мои документы»</h3>
+        <h3><a class="name-link" href="https://umfc42.ru/" target="_blank" rel="noopener">МФЦ «Мои документы»</a></h3>
         <p class="addr">ул. Кирова, 41А &middot; 1 этаж</p>
         <p class="phones"><a href="tel:+73842756534">8 (3842) 75-65-34</a></p>
         <p class="desc">Паспорт, СНИЛС, ИНН, справки. Можно заранее записаться по телефону.</p>
       </div>
       <div class="card">
         <span class="tag">Регистрация</span>
-        <h3>Отдел по вопросам миграции <small>(Центральный р-н)</small></h3>
+        <h3><a class="name-link" href="https://yandex.ru/search/?text=%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%20%D0%BF%D0%BE%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D0%B0%D0%BC%20%D0%BC%D0%B8%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D0%9A%D0%B5%D0%BC%D0%B5%D1%80%D0%BE%D0%B2%D0%BE" target="_blank" rel="noopener">Отдел по вопросам миграции <small>(Центральный р-н)</small></a></h3>
         <p class="addr">ул. Шестакова, 34 &middot; 1 этаж, левое крыло</p>
         <p class="phones"><a href="tel:+73842555123">8 (3842) 555-123</a><br><a href="tel:+73842362820">8 (3842) 36-28-20</a></p>
         <p class="desc">Регистрация по месту пребывания/жительства. Без регистрации не оформить выплаты и работу.</p>
@@ -143,20 +146,20 @@
     <div class="grid">
       <div class="card">
         <span class="tag">Выплаты</span>
-        <h3>Соцзащита — Центральный отдел выплат и льгот</h3>
+        <h3><a class="name-link" href="https://yandex.ru/search/?text=%D1%81%D0%BE%D1%86%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0%20%D0%9A%D0%B5%D0%BC%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%20%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82" target="_blank" rel="noopener">Соцзащита — Центральный отдел выплат и льгот</a></h3>
         <p class="addr">ул. Кирова, 40 &middot; 1 этаж</p>
         <p class="phones"><a href="tel:+73842606599">8 (3842) 60-65-99</a></p>
         <p class="desc">Пособия, выплаты, льготы. Прийти с паспортом и документами о доходах.</p>
       </div>
       <div class="card">
         <span class="tag">Соцработник</span>
-        <h3>Центр организации соцобслуживания <small>(услуги на дому)</small></h3>
+        <h3><a class="name-link" href="https://tcson.ru/" target="_blank" rel="noopener">Центр организации соцобслуживания <small>(услуги на дому)</small></a></h3>
         <p class="addr">ул. Кирова, 40</p>
         <p class="desc">Заявление на соцобслуживание на дому, помощь соцработника.</p>
       </div>
       <div class="card">
         <span class="tag">Поддержка</span>
-        <h3>КЦСОН Центрального района</h3>
+        <h3><a class="name-link" href="https://kemcenter.ru/" target="_blank" rel="noopener">КЦСОН Центрального района</a></h3>
         <p class="addr">пр. Ленина, 30</p>
         <p class="phones"><a href="tel:+73842362048">8 (3842) 36-20-48</a></p>
         <p class="desc">Консультации по соцподдержке, адресная помощь, социальный патронаж.</p>
@@ -169,7 +172,7 @@
     <div class="grid">
       <div class="card">
         <span class="tag">Занятость</span>
-        <h3>Центр занятости населения (ТЦЗН)</h3>
+        <h3><a class="name-link" href="https://kemozn.ru/" target="_blank" rel="noopener">Центр занятости населения (ТЦЗН)</a></h3>
         <p class="addr">пр. Ленина, 109Б &middot; 4–6 этаж</p>
         <p class="phones"><a href="tel:+79582859191">8 (958) 285-91-91</a></p>
         <p class="desc">Постановка на учёт безработных, поиск вакансий, бесплатные курсы обучения.</p>
@@ -178,11 +181,11 @@
   </section>
 
   <section id="law" data-keywords="юрист юридическая помощь консультация закон суды долги права бесплатный адвокат">
-    <h2><span class="num">5</span> Юридическая помощь </h2>
+    <h2><span class="num">5</span> Юридическая помощь — бесплатно</h2>
     <div class="grid">
       <div class="card">
         <span class="tag">Юрист</span>
-        <h3>Госюрбюро Кузбасса</h3>
+        <h3><a class="name-link" href="https://gosurburo.kemobl.ru/" target="_blank" rel="noopener">Госюрбюро Кузбасса</a></h3>
         <p class="addr">пр. Ленина, 141Г &middot; каб. 6 <small>(новый адрес с 01.10.2026)</small></p>
         <p class="phones"><a href="tel:+73842558251">8 (3842) 55-82-51</a> / <a href="tel:+73842558252">55-82-52</a></p>
         <p class="desc">Бесплатные консультации, помощь с документами, судами, долгами, правами. Работает в связке с ФСИН для освободившихся.</p>
@@ -195,14 +198,14 @@
     <div class="grid">
       <div class="card">
         <span class="tag">Проживание</span>
-        <h3>Кемеровский центр социальной адаптации населения</h3>
+        <h3><a class="name-link" href="https://csankem.ru/" target="_blank" rel="noopener">Кемеровский центр социальной адаптации населения</a></h3>
         <p class="addr">ул. Предзаводская, 6</p>
         <p class="phones"><a href="tel:+73842570026">8 (3842) 57-00-26</a></p>
         <p class="desc">Временное проживание, питание, помощь освободившимся и людям в трудной ситуации.</p>
       </div>
       <div class="card">
         <span class="tag">Пробация</span>
-        <h3>АНО «Основа» — центр постпенитенциарной пробации</h3>
+        <h3><a class="name-link" href="https://osnova42.tb.ru/" target="_blank" rel="noopener">АНО «Основа» — центр постпенитенциарной пробации</a></h3>
         <p class="addr">ул. Павленко, 10</p>
         <p class="phones"><a href="tel:+79521704477">8 (952) 170-44-77</a></p>
         <p class="desc">Временное размещение, восстановление документов, помощь в поиске работы. Наличие мест уточнять по телефону.</p>
@@ -215,7 +218,7 @@
     <div class="grid">
       <div class="card">
         <span class="tag">Флюорография</span>
-        <h3>Тубдиспансер</h3>
+        <h3><a class="name-link" href="http://www.tubdisp.ru/" target="_blank" rel="noopener">Тубдиспансер</a></h3>
         <p class="addr">ул. Коммунистическая, 118А</p>
         <p class="phones"><a href="tel:+73842754014">8 (3842) 75-40-14</a></p>
         <p class="desc">Флюорография нужна для трудоустройства и оформления документов. Приходите с паспортом, результат — в тот же день.</p>
@@ -287,7 +290,6 @@
     emptyBox.classList.toggle('hidden', total > 0);
   }
 
-  // чек-лист: клик отмечает пункт, отметки сохраняются в памяти браузера
   const STORE = 'karta-opor-checklist';
   let saved = [];
   try { saved = JSON.parse(localStorage.getItem(STORE) || '[]'); } catch (e) { saved = []; }
